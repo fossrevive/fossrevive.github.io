@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://fossrevive.github.io; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self';" />
+  <title>FOSSRevive — Offline-First Android &amp; AI Utilities</title>
+  <meta name="description" content="FOSSRevive builds offline-first, modular, zero-telemetry Android & AI utilities distributed via signed F-Droid, Neo Store, and Obtainium channels." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav-row">
+      <a class="brand" href="#top">
+        <span class="brand-mark" aria-hidden="true">FR</span>
+        <span>FOSSRevive</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#apps">Apps</a>
+        <a href="#ecosystem" class="hide-sm">Ecosystem</a>
+        <a href="#install">Install</a>
+        <a href="#support" class="hide-sm">Support</a>
+        <a href="#community">Community</a>
+        <button id="themeToggle" class="btn secondary sm" type="button" aria-label="Toggle color theme">Light</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <span class="eyebrow">Zero-Telemetry · Zero-Cookie · Pure FOSS</span>
+      <h1 id="hero-title">Offline-first, modular, zero-telemetry Android &amp; AI utilities</h1>
+      <p class="lead">
+        Seven focused Android apps built to respect your device, battery, and privacy—connected by an open IPC contract and distributed via signed dual-channel F-Droid &amp; Obtainium repositories.
+      </p>
+      <div class="hero-cta">
+        <a class="btn green" href="#install">Install via Neo Store / F-Droid</a>
+        <a class="btn" href="#apps">Explore 7 Apps</a>
+        <a class="btn secondary" href="#community">Join Community</a>
+      </div>
+      <div class="trust-pills" aria-label="Guarantees">
+        <span>No Analytics</span>
+        <span>No Cookies</span>
+        <span>No External CDNs</span>
+        <span>AGPL-3.0 / GPL-3.0</span>
+        <span>Persistent Signed Builds</span>
+      </div>
+    </section>
+
+    <section id="apps" aria-labelledby="apps-title">
+      <div class="section-head">
+        <div>
+          <h2 id="apps-title">7-App Showcase</h2>
+          <p>Live versions and changelogs sync from <code>fdroid-repo/repo/index-v2.json</code> and <code>/dev/repo/index-v2.json</code> with offline fallback.</p>
+        </div>
+        <span id="syncStatus" class="sync-pill" role="status">Loading catalog…</span>
+      </div>
+      <div class="filter-bar" role="group" aria-label="Filter apps by role">
+        <button class="filter-btn active" type="button" data-filter="all">All (7)</button>
+        <button class="filter-btn" type="button" data-filter="core">Core &amp; Host</button>
+        <button class="filter-btn" type="button" data-filter="plugin">Plugins</button>
+        <button class="filter-btn" type="button" data-filter="standalone">Standalone</button>
+      </div>
+      <div id="appsGrid" class="grid apps"></div>
+    </section>
+
+    <section id="ecosystem" aria-labelledby="eco-title">
+      <div class="section-head">
+        <div>
+          <h2 id="eco-title">Interactive Modular Ecosystem</h2>
+          <p>Install only what you need. Select a layer to inspect how apps communicate without phone bloat.</p>
+        </div>
+      </div>
+      <div class="eco-wrap" role="tablist" aria-label="Ecosystem layers">
+        <div class="eco-node active" role="tab" tabindex="0" data-eco="core" aria-selected="true">
+          <h4>Madhumangal Core</h4>
+          <p class="muted">Personal memory, OCR, voice autopilot &amp; lean provider entry point.</p>
+        </div>
+        <div class="eco-node" role="tab" tabindex="0" data-eco="contract" aria-selected="false">
+          <h4>madhu-contract</h4>
+          <p class="muted">Shared typed IPC schemas, CallerAuthSpec &amp; package discovery.</p>
+        </div>
+        <div class="eco-node" role="tab" tabindex="0" data-eco="host" aria-selected="false">
+          <h4>Assistant Manager</h4>
+          <p class="muted">Multi-assistant host hub driving Madhumangal &amp; external slots.</p>
+        </div>
+        <div class="eco-node" role="tab" tabindex="0" data-eco="plugins" aria-selected="false">
+          <h4>Modular Plugins</h4>
+          <p class="muted">QR, STT, Quick Toggles &amp; DataLab (all zero-INTERNET).</p>
+        </div>
+        <div class="eco-node" role="tab" tabindex="0" data-eco="keyboard" aria-selected="false">
+          <h4>Unexpected Keyboard Next</h4>
+          <p class="muted">Standalone swipe-corner keyboard fork (side-by-side install).</p>
+        </div>
+      </div>
+      <div id="ecoDetail" class="eco-detail" role="tabpanel"></div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <div class="section-head">
+        <div>
+          <h2 id="install-title">1-Click Install Hub</h2>
+          <p>Scan with Neo Store, F-Droid, or Droid-ify—or import all 7 apps directly into Obtainium. Nightly builds remain Obtainium-only.</p>
+        </div>
+      </div>
+      <div class="grid cols2">
+        <article class="card">
+          <span class="badge official">Official Channel · /repo</span>
+          <h3>Beta &amp; General Releases</h3>
+          <p class="muted">Recommended for everyday users. Contains verified public Beta and Stable releases with zero raw dev duplicates.</p>
+          <div id="qrOfficial" class="qr-box" aria-label="Official F-Droid repo QR code"></div>
+          <div class="copy-row">
+            <code id="officialUrl">https://fossrevive.github.io/fdroid-repo/repo</code>
+            <button class="btn secondary sm" type="button" data-copy-target="officialUrl">Copy URL</button>
+          </div>
+          <div class="app-actions">
+            <a id="officialDeepLink" class="btn green sm" href="https://fossrevive.github.io/fdroid-repo/repo">Open in F-Droid / Neo Store</a>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="badge dev">Dev Channel · /dev/repo</span>
+          <h3>Dev &amp; Alpha Pre-Releases</h3>
+          <p class="muted">Rolling development builds across all 7 apps (including Assistant Manager, DataLab, and Unexpected Keyboard Next Dev).</p>
+          <div id="qrDev" class="qr-box" aria-label="Dev F-Droid repo QR code"></div>
+          <div class="copy-row">
+            <code id="devUrl">https://fossrevive.github.io/fdroid-repo/dev/repo</code>
+            <button class="btn secondary sm" type="button" data-copy-target="devUrl">Copy URL</button>
+          </div>
+          <div class="app-actions">
+            <a id="devDeepLink" class="btn purple sm" href="https://fossrevive.github.io/fdroid-repo/dev/repo">Open in F-Droid / Neo Store</a>
+          </div>
+        </article>
+      </div>
+
+      <article class="card" style="margin-top: 16px;">
+        <h3>Repository Signing Key &amp; Obtainium Import</h3>
+        <div class="copy-row">
+          <span class="muted"><strong>SHA-256 Fingerprint:</strong></span>
+          <code id="repoFingerprint">342B 1F28 E7F7 FF04 F455 0EF6 0326 03E0 1D35 0E51 BAC4 F497 71D4 53E9 043C 7E90</code>
+          <button class="btn secondary sm" type="button" data-copy-target="repoFingerprint">Copy</button>
+        </div>
+        <div class="app-actions">
+          <a class="btn sm" href="data/fossrevive-obtainium.json" download="fossrevive-obtainium.json">Download Obtainium JSON (7 Apps)</a>
+          <a class="btn secondary sm" href="https://fossrevive.github.io/fdroid-repo/">Open F-Droid Index</a>
+          <a class="btn secondary sm" href="https://github.com/ImranR98/Obtainium/releases">Get Obtainium</a>
+        </div>
+      </article>
+    </section>
+
+    <section id="support" aria-labelledby="support-title">
+      <div class="section-head">
+        <div>
+          <h2 id="support-title">Support in Any Way</h2>
+          <p>Every star, share, bug report, PR, or voluntary contribution helps keep FOSSRevive ad-free and independent.</p>
+        </div>
+      </div>
+      <div class="grid cols3">
+        <article class="card" id="upiCard">
+          <h3>UPI Support</h3>
+          <div id="upiContent" class="support-status">Loading support configuration…</div>
+        </article>
+
+        <article class="card">
+          <h3>Share FOSSRevive</h3>
+          <p class="muted">Tell privacy-conscious friends about offline-first Android utilities without telemetry or dark patterns.</p>
+          <div class="app-actions">
+            <button id="shareBtn" class="btn green sm" type="button">Share Site</button>
+            <button id="copyShareBtn" class="btn secondary sm" type="button">Copy Link</button>
+          </div>
+          <p id="shareFeedback" class="muted" role="status"></p>
+        </article>
+
+        <article class="card">
+          <h3>Like, Rate &amp; Star</h3>
+          <p class="muted">Star repositories on GitHub, leave feedback in Discussions, or share your experience on Telegram.</p>
+          <div class="app-actions">
+            <a class="btn sm" href="https://github.com/fossrevive">Star on GitHub</a>
+            <a class="btn secondary sm" href="https://github.com/fossrevive/fossrevive.github.io/discussions">Discussions</a>
+            <a class="btn secondary sm" href="https://t.me/fossrevive">Rate / Feedback</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="community" aria-labelledby="community-title">
+      <div class="section-head">
+        <div>
+          <h2 id="community-title">Community, Privacy &amp; Licensing</h2>
+          <p>Transparent open-source stewardship built with and for users.</p>
+        </div>
+      </div>
+      <div class="grid cols2">
+        <article class="card">
+          <h3>Privacy &amp; Reproducibility Pledge</h3>
+          <p class="muted">This landing page ships zero trackers, zero cookies, zero ads, and zero external CDNs. All Android apps follow strict least-permission principles, with companion modules carrying zero <code>INTERNET</code> permission.</p>
+          <p class="muted"><strong>Licensing:</strong> Madhu ecosystem apps are dual-licensed under <code>AGPL-3.0-or-later</code> (with commercial licensing option); Unexpected Keyboard Next preserves upstream <code>GPL-3.0</code>.</p>
+        </article>
+        <article class="card">
+          <h3>Contribute &amp; Contact</h3>
+          <p class="muted">Jump into documentation, translations, UI polish, or offline test suites. Good first issues are tagged across our repos.</p>
+          <div class="app-actions">
+            <a class="btn sm" href="https://github.com/search?q=org%3Afossrevive+label%3A%22good+first+issue%22+is%3Aopen&amp;type=issues">Good First Issues</a>
+            <a class="btn secondary sm" href="https://t.me/fossrevive">Telegram Community</a>
+            <a class="btn secondary sm" href="mailto:fossrevive@proton.me">fossrevive@proton.me</a>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <span>FOSSRevive — Offline-first, modular, zero-telemetry Android &amp; AI utilities.</span>
+      <span>No trackers · No cookies · Built with pure HTML5, CSS &amp; vanilla JS</span>
+    </div>
+  </footer>
+
+  <script src="qr.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

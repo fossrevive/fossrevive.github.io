@@ -1,0 +1,53 @@
+{
+  "apps": [
+    {
+      "id": "io.github.fossrevive.madhumangal.beta",
+      "url": "https://github.com/fossrevive/madhumangal",
+      "author": "fossrevive",
+      "name": "Madhumangal",
+      "additionalSettings": "{\"includePrereleases\":true}"
+    },
+    {
+      "id": "io.github.fossrevive.assistant.dev",
+      "url": "https://github.com/fossrevive/madhu-assistant",
+      "author": "fossrevive",
+      "name": "Assistant Manager",
+      "additionalSettings": "{\"includePrereleases\":true}"
+    },
+    {
+      "id": "io.github.fossrevive.qr.dev",
+      "url": "https://github.com/fossrevive/madhu-qr",
+      "author": "fossrevive",
+      "name": "Madhu QR",
+      "additionalSettings": "{\"includePrereleases\":true}"
+    },
+    {
+      "id": "io.github.fossrevive.stt.dev",
+      "url": "https://github.com/fossrevive/madhu-stt",
+      "author": "fossrevive",
+      "name": "Madhu STT",
+      "additionalSettings": "{\"includePrereleases\":true}"
+    },
+    {
+      "id": "io.github.fossrevive.toggles.dev",
+      "url": "https://github.com/fossrevive/madhu-toggles",
+      "author": "fossrevive",
+      "name": "Madhu Toggles",
+      "additionalSettings": "{\"includePrereleases\":true}"
+    },
+    {
+      "id": "io.github.fossrevive.datalab.dev",
+      "url": "https://github.com/fossrevive/madhu-db-viewer",
+      "author": "fossrevive",
+      "name": "Madhu DataLab",
+      "additionalSettings": "{\"includePrereleases\":true}"
+    },
+    {
+      "id": "io.github.fossrevive.keyboard.uk.dev",
+      "url": "https://github.com/fossrevive/unexpected-next",
+      "author": "fossrevive",
+      "name": "Unexpected Keyboard Next",
+      "additionalSettings": "{\"includePrereleases\":true}"
+    }
+  ]
+}
